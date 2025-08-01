@@ -6,7 +6,7 @@
     "description": "Percipio Content Discovery Service"
   },
   "x-readme": {
-    "proxy-enabled": true
+    "proxy-enabled": false
   },
   "paths": {
     "/v2/organizations/{orgId}/catalog-content": {
