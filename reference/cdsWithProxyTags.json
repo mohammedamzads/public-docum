@@ -691,7 +691,7 @@
   ],
   "servers": [
     {
-      "url": "/"
+      "url": "https://api.develop.squads-dev.com/content-discovery"
     }
   ],
   "components": {
