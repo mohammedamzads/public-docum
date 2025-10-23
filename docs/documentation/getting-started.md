@@ -4,6 +4,9 @@ excerpt: >-
   This page will help you get started with Skillsoft. You'll be up and running
   in a jiffy!
 hidden: false
+link:
+  url: >-
+    https://documentation.skillsoft.com/en_us/pes/Integration/int_api_overview.htm
 ---
 Welcome to ReadMe! :owlbert:
 
