@@ -1,15 +1,1 @@
-- >-
-  get_service-account-management-v1-organizations-orgid-service-accounts-serviceaccountid
-- >-
-  patch_service-account-management-v1-organizations-orgid-service-accounts-serviceaccountid
-- >-
-  delete_service-account-management-v1-organizations-orgid-service-accounts-serviceaccountid
-- >-
-  post_service-account-management-v1-organizations-orgid-service-accounts-serviceaccountid-token
-- >-
-  post_service-account-management-v1-organizations-orgid-service-accounts-serviceaccountid-oauth2-credentials
-- get_service-account-management-v1-organizations-orgid-service-accounts
-- post_service-account-management-v1-organizations-orgid-service-accounts
-- get_service-account-management-v1-partners-partnername-service-accounts
-- post_service-account-management-v1-partners-partnername-service-accounts
-- get_service-account-management-v1-auth
+[]

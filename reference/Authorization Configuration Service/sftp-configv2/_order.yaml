@@ -1,10 +1,1 @@
-- get_sftp-v2-organizations-orgid-sftp-config
-- post_sftp-v2-organizations-orgid-sftp-config
-- get_sftp-v2-organizations-orgid-sftp-config-without-password
-- get_sftp-v2-organizations-orgid-sftp-config-without-password-id
-- post_sftp-v2-organizations-orgid-sftp-config-with-privatekey
-- patch_sftp-v2-organizations-orgid-sftp-config-with-privatekey-id
-- post_sftp-v2-sftp-config-connection-test
-- get_sftp-v2-organizations-orgid-sftp-config-id
-- patch_sftp-v2-organizations-orgid-sftp-config-id
-- delete_sftp-v2-organizations-orgid-sftp-config-id
+[]
