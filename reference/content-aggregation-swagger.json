@@ -1,0 +1,430 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Content Aggregation Service",
+    "version": "1.0.0",
+    "description": "Percipio Content Aggregation Services"
+  },
+  "tags": [],
+  "paths": {
+    "/v1/track/{provider}": {
+      "post": {
+        "summary": "Endpoint for provider-specific push tracking",
+        "description": "Send learning progress and completion data using Percipio’s custom JSON tracking schema",
+        "operationId": "pushTrackingData",
+        "tags": [
+          "track"
+        ],
+        "parameters": [
+          {
+            "name": "provider",
+            "description": "Token defined to represent name of the provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/TrackingObjectForPartner"
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Unprocessable request"
+          },
+          "500": {
+            "description": "Unexpected error"
+          }
+        }
+      }
+    },
+    "/v1/partners/{partnerName}/statements": {
+      "post": {
+        "summary": "Endpoint for provider-specific statements push",
+        "description": "Use xAPI-compliant statements to push/pull learner activity into Percipio’s Learning Record Store (LRS)",
+        "operationId": "pushStatementsData",
+        "tags": [
+          "statements"
+        ],
+        "parameters": [
+          {
+            "name": "partnerName",
+            "description": "Token defined to represent name of the provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "X-Experience-API-Version",
+            "description": "Experience API version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/pushStatementsDataBody"
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Unprocessable request"
+          },
+          "500": {
+            "description": "Unexpected error"
+          }
+        }
+      },
+      "get": {
+        "summary": "Endpoint to pull provider-specific statements",
+        "description": "Use xAPI-compliant statements to push/pull learner activity into Percipio’s Learning Record Store (LRS)",
+        "operationId": "pullStatementsData",
+        "tags": [
+          "statements"
+        ],
+        "parameters": [
+          {
+            "name": "partnerName",
+            "description": "Token defined to represent name of the provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "X-Experience-API-Version",
+            "description": "Experience API version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "queryString",
+            "description": "String of Query params as key-value pairs seperated by &",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Unprocessable request"
+          },
+          "500": {
+            "description": "Unexpected error"
+          }
+        }
+      }
+    },
+    "/v1/partners/{partnerName}/track": {
+      "post": {
+        "summary": "Endpoint to push provider-specific tracking events",
+        "description": "Send learning progress and completion data using Percipio’s custom JSON tracking schema",
+        "operationId": "pushProviderTrackingData",
+        "tags": [
+          "track"
+        ],
+        "parameters": [
+          {
+            "name": "partnerName",
+            "description": "Token defined to represent name of the provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TrackingObjectForPartner"
+              }
+            }
+          },
+          "description": "Provider specific Tracking Data in JSON format",
+          "required": true
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Unprocessable request"
+          },
+          "500": {
+            "description": "Unexpected error"
+          }
+        }
+      }
+    },
+    "/v1/partners/{partnerName}/organizations/{orgId}/track": {
+      "post": {
+        "summary": "Endpoint for customer-specific push activity",
+        "description": "Send learning progress and completion data using Percipio’s custom JSON tracking schema",
+        "operationId": "pushOrgActivityData",
+        "tags": [
+          "track"
+        ],
+        "parameters": [
+          {
+            "name": "partnerName",
+            "description": "Token defined to represent name of the provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "orgId",
+            "description": "Token defined to represent UUID of the customer",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/TrackingObjectForPartner"
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Unprocessable request"
+          },
+          "500": {
+            "description": "Unexpected error"
+          }
+        }
+      }
+    },
+    "/v1/partners/{partnerName}/organizations/{orgId}/statements": {
+      "post": {
+        "summary": "Endpoint for customer-specific statements push",
+        "description": "Use xAPI-compliant statements to push/pull learner activity into Percipio’s Learning Record Store (LRS)",
+        "operationId": "pushOrgStatementsData",
+        "tags": [
+          "statements"
+        ],
+        "parameters": [
+          {
+            "name": "partnerName",
+            "description": "Token defined to represent name of the provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "orgId",
+            "description": "Token defined to represent UUID of the customer",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "X-Experience-API-Version",
+            "description": "Experience API version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/pushStatementsDataBody"
+        },
+        "security": [
+          {
+            "Authorization": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "201": {
+            "description": "Created"
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Unprocessable request"
+          },
+          "500": {
+            "description": "Unexpected error"
+          }
+        }
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "components": {
+    "requestBodies": {
+      "TrackingObjectForPartner": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/TrackingObjectForPartner"
+            }
+          }
+        },
+        "description": "JSON configuration for tracking",
+        "required": true
+      },
+      "pushStatementsDataBody": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "JSON configuration for tracking",
+        "required": true
+      }
+    },
+    "securitySchemes": {
+      "Authorization": {
+        "type": "http",
+        "description": "Service account authorization token",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "TrackingObjectForPartner": {
+        "description": "JSON objects that represent tracking events in partner format",
+        "type": "object"
+      },
+      "StatementsObjectForPartner": {
+        "description": "JSON objects that represent Statement events from partner",
+        "type": "object"
+      }
+    }
+  }
+}
