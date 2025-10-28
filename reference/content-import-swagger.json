@@ -96,7 +96,7 @@
   },
   "servers": [
     {
-      "url": "/"
+      "url": "https://api.percpio.com/content-import/"
     }
   ],
   "components": {
@@ -107,5 +107,6 @@
         "scheme": "bearer"
       }
     }
-  }
+  },
+  "x-readme": {}
 }
