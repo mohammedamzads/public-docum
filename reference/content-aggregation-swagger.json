@@ -381,7 +381,7 @@
   },
   "servers": [
     {
-      "url": "/"
+      "url": "https://api.percpio.com/content-aggregation"
     }
   ],
   "components": {
@@ -426,5 +426,6 @@
         "type": "object"
       }
     }
-  }
+  },
+  "x-readme": {}
 }
