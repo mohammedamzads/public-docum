@@ -721,7 +721,7 @@
   ],
   "servers": [
     {
-      "url": "/user-management"
+      "url": "https://api.percpio.com/user-management"
     }
   ],
   "components": {
@@ -1462,5 +1462,6 @@
         }
       }
     }
-  }
+  },
+  "x-readme": {}
 }
