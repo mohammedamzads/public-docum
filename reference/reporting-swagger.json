@@ -341,7 +341,7 @@
   ],
   "servers": [
     {
-      "url": "/"
+      "url": "https://api.percpio.com/reporting"
     }
   ],
   "components": {
@@ -1036,5 +1036,6 @@
         }
       }
     }
-  }
+  },
+  "x-readme": {}
 }
