@@ -303,7 +303,7 @@
   ],
   "servers": [
     {
-      "url": "/common"
+      "url": "https://api.percpio.com/common"
     }
   ],
   "components": {
@@ -400,5 +400,6 @@
         }
       }
     }
-  }
+  },
+  "x-readme": {}
 }
