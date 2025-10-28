@@ -1,0 +1,404 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Common Services",
+    "version": "1.0.0",
+    "description": "Percipio Common Services"
+  },
+  "paths": {
+    "/v1/organizations/{orgId}/collections": {
+      "get": {
+        "summary": "Returns all the collections licensed by an organization.",
+        "operationId": "getCollections",
+        "tags": [
+          "/v1"
+        ],
+        "parameters": [
+          {
+            "name": "orgId",
+            "description": "Organization UUID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "x-total-count": {
+                "description": "The total number of collections that match the filter criteria",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Collection"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Unexpected error"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{orgId}/custom-attributes": {
+      "get": {
+        "summary": "Returns the list of custom attributes associated with the organization.",
+        "operationId": "getCustomAttributes",
+        "tags": [
+          "/v1"
+        ],
+        "parameters": [
+          {
+            "name": "orgId",
+            "description": "Organization UUID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "x-total-count": {
+                "description": "The total number of custom attributes that match the filter criteria",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CustomAttribute"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Unexpected Error"
+          }
+        }
+      }
+    },
+    "/v1/organizations/{orgId}/license-pools": {
+      "get": {
+        "summary": "Returns all the license pools associated with an organization.",
+        "description": "Get license pool provides the complete license pool sets of an organization.\n",
+        "tags": [
+          "/v1"
+        ],
+        "parameters": [
+          {
+            "name": "orgId",
+            "description": "Organization UUID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/LicensePool"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Unexpected error"
+          }
+        }
+      }
+    },
+    "/v1/partners/{partnerName}/settings": {
+      "get": {
+        "summary": "Returns settings with an organization.",
+        "description": "Returns settings with an organization\n",
+        "tags": [
+          "/v1"
+        ],
+        "parameters": [
+          {
+            "name": "partnerName",
+            "description": "partner name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "orgId",
+            "description": "Organization uuid",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Settings"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "500": {
+            "description": "Unexpected error"
+          }
+        }
+      }
+    },
+    "/v2/organizations/{orgId}/audiences": {
+      "get": {
+        "summary": "Returns the entire list of audiences defined for an organization.",
+        "operationId": "fetchAudiences",
+        "tags": [
+          "/v2"
+        ],
+        "parameters": [
+          {
+            "name": "orgId",
+            "description": "Organization UUID",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "offset",
+            "description": "Used in conjunction with 'max' to specify which set of 'max' audiences should be returned.  The default is 0 which returns 1 through max audiences.  If offset is sent as 1, then audiences 2 through max+1 are returned.",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0
+            }
+          },
+          {
+            "name": "max",
+            "description": "The maximum number of audiences to return in a response.  The default is 1000.  Valid values are between 1 and 1000.",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 1000
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "headers": {
+              "x-total-count": {
+                "description": "The total number of audiences that match the filter criteria",
+                "schema": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AudienceV2"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Unexpected Error"
+          }
+        }
+      }
+    }
+  },
+  "tags": [],
+  "security": [
+    {
+      "Authorization": []
+    }
+  ],
+  "servers": [
+    {
+      "url": "/common"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "Authorization": {
+        "type": "http",
+        "description": "Service account authorization token",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "Settings": {
+        "type": "object",
+        "properties": {
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "Collection": {
+        "type": "object"
+      },
+      "CustomAttribute": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "ALL",
+              "VALUE",
+              "STRING",
+              "DATE",
+              "DATE_BETWEEN",
+              "USER"
+            ]
+          },
+          "allowImpromptuValueCreation": {
+            "type": "boolean"
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "AudienceV2": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "LicensePool": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Id of the license pool"
+          },
+          "collectionName": {
+            "type": "string",
+            "description": "Collections under the license"
+          },
+          "boughtLicenses": {
+            "type": "integer",
+            "description": "Seats associated with the license pool"
+          },
+          "startDate": {
+            "type": "string",
+            "description": "The start date of the contract",
+            "format": "date"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "The end date of the contract",
+            "format": "date"
+          },
+          "qualifiers": {
+            "type": "object",
+            "description": "license pool restriction qualifiers that will drive visibility filtering business logic like language, provider, assetType, channels, etc."
+          }
+        }
+      }
+    }
+  }
+}
