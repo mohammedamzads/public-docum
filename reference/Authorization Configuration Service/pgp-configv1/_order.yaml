@@ -1,0 +1,6 @@
+- put_pgp-v1-organizations-orgid-pgp-config
+- patch_pgp-v1-organizations-orgid-pgp-config
+- get_pgp-v1-organizations-orgid-pgp-config
+- delete_pgp-v1-organizations-orgid-pgp-config
+- put_pgp-v1-organizations-orgid-external-pgp-config
+- get_pgp-v1-organizations-orgid-external-pgp-config
