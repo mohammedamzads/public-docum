@@ -1,11 +1,1 @@
-- getusers
-- createuser
-- getuserbyuuid
-- updateuserbyuuid
-- getuserbyexternaluserid
-- upsertuserbyexternaluserid
-- getuserbyloginname
-- upsertuserbyloginname
-- getuserbyemailid
-- createbatchusersrequest
-- getbatchusersrequest
+[]
