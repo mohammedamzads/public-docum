@@ -692,6 +692,9 @@
   "servers": [
     {
       "url": "https://api.percpio.com/content-discovery"
+    },
+    {
+      "url": "https://dew1-api.percipio.com/content-discovery"
     }
   ],
   "components": {
